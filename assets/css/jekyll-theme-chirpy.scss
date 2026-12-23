@@ -8,75 +8,96 @@
 {%- endif -%}
 ';
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+@use 'blog';
+@use 'article';
+@use 'about';
 
-/* ============================================================
-   Slate Monochrome
-   Calm, near-colorless palette on a flat single-color canvas.
-   The "accent" is just a stronger slate — dark in light mode,
-   near-white in dark mode — used sparingly. No glows, no grid.
-   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600&display=swap');
+
+@mixin ink {
+  --accent: var(--heading-color);
+  --link-color: var(--heading-color);
+  --label-color: var(--text-muted-color);
+  --text-muted-highlight-color: var(--text-color);
+  --blockquote-text-color: var(--text-color);
+  --btn-border-color: var(--main-border-color);
+  --btn-share-color: var(--text-muted-color);
+  --btn-share-hover-color: var(--accent);
+  --btn-backtotop-border-color: var(--main-border-color);
+  --button-bg: var(--card-bg);
+  --sidebar-bg: var(--main-bg);
+  --sidebar-border-color: var(--main-border-color);
+  --sidebar-hover-bg: var(--card-bg);
+  --card-header-bg: var(--main-bg);
+  --categories-border: var(--main-border-color);
+  --categories-hover-bg: var(--card-hover-bg);
+  --card-shadow: none;
+  --tag-hover: var(--card-hover-bg);
+  --tag-border: var(--main-border-color);
+  --dash-color: var(--main-border-color);
+  --toc-highlight: var(--accent);
+  --language-border-color: var(--main-border-color);
+  --highlight-bg-color: var(--card-bg);
+  --inline-code-bg: var(--card-hover-bg);
+  --highlighter-rouge-color: var(--heading-color);
+  --code-color: var(--text-color);
+  --clipboard-checked-color: var(--accent);
+}
 
 @mixin theme-light {
-  --main-bg: #f4f5f7;
-  --text-color: #2c333c;
-  --text-muted-color: #6b7480;
-  --heading-color: #11161c;
-  --link-color: #2f3842;
-  --link-underline-color: #c2c8cf;
-  --main-border-color: #e2e6eb;
-  --sidebar-bg: #ebedf0;
-  --sidebar-hover-bg: #e0e3e8;
-  --topbar-bg: rgb(244 245 247 / 85%);
-  --card-bg: #ffffff;
-  --card-hover-bg: #f6f7f9;
-  --btn-border-color: #d6dbe1;
-  --language-border-color: #e2e6eb;
-  --highlight-bg-color: #eef0f3;
-  --card-shadow: rgb(20 26 33 / 6%) 0 6px 18px -10px;
-  --post-card-shadow: rgb(20 26 33 / 5%) 0 4px 14px -10px;
-  --post-card-shadow-hover: rgb(20 26 33 / 11%) 0 10px 24px -12px;
-  --tech-accent: #3a4450;
-  --tech-accent-soft: #59636f;
-  --syn-str: #4f7a63;
-  --syn-key: #3f6191;
-  --syn-kw: #6a5599;
-  --syn-com: #98a2ad;
-  --syn-num: #836f44;
-  --syn-op: #6b7480;
+  @include ink;
+  color-scheme: light;
+  --sun-display: none;
+  --moon-display: block;
+  --main-bg: #faf9f5;
+  --text-color: #33322f;
+  --text-muted-color: #676660;
+  --heading-color: #131311;
+  --link-underline-color: #aaa9a1;
+  --main-border-color: #d7d6cf;
+  --card-bg: #f1f0eb;
+  --card-hover-bg: #e9e8e1;
+  --syntax-key: #984539;
+  --syntax-keyword: #285d8a;
+  --syntax-function: #604e89;
+  --syntax-variable: #395f72;
+  --syntax-string: #356540;
+  --syntax-value: #8a521d;
+  --art-ink: invert(1);
+  --art-blend: multiply;
 }
 
 @mixin theme-dark {
-  --main-bg: #14171c;
-  --text-color: #c1c8d0;
-  --text-muted-color: #828b95;
-  --heading-color: #e7ecf1;
-  --link-color: #d2d8df;
-  --link-underline-color: #3b434d;
-  --main-border-color: #252b33;
-  --sidebar-bg: #171b21;
-  --sidebar-hover-bg: #1e232b;
-  --topbar-bg: rgb(20 23 28 / 85%);
-  --card-bg: #181c22;
-  --card-hover-bg: #1d222a;
-  --btn-border-color: #2c333b;
-  --language-border-color: #252b33;
-  --highlight-bg-color: #0f1217;
-  --card-shadow: rgb(0 0 0 / 45%) 0 8px 22px -12px;
-  --post-card-shadow: rgb(0 0 0 / 34%) 0 6px 16px -12px;
-  --post-card-shadow-hover: rgb(0 0 0 / 52%) 0 10px 26px -12px;
-  --tech-accent: #c7cfd8;
-  --tech-accent-soft: #aab4bf;
-  --syn-str: #93b9a5;
-  --syn-key: #9bb4d0;
-  --syn-kw: #b3a6cf;
-  --syn-com: #5e6a75;
-  --syn-num: #cbb892;
-  --syn-op: #8a939e;
+  @include ink;
+  color-scheme: dark;
+  --sun-display: block;
+  --moon-display: none;
+  --main-bg: #17181a;
+  --text-color: #d3d5d9;
+  --text-muted-color: #a6a9b0;
+  --heading-color: #eceef0;
+  --link-underline-color: #6a6e76;
+  --main-border-color: #323438;
+  --card-bg: #1e2023;
+  --card-hover-bg: #27292d;
+  --syntax-key: #df9581;
+  --syntax-keyword: #8ab9e2;
+  --syntax-function: #bcb2e7;
+  --syntax-variable: #9dc9ce;
+  --syntax-string: #a2c89b;
+  --syntax-value: #e2b474;
+  --art-ink: none;
+  --art-blend: screen;
 }
 
 html {
-  scroll-behavior: smooth;
+  --mono: 'JetBrains Mono', 'Cascadia Code', monospace;
+  --sans: 'Geist', 'Segoe UI', sans-serif;
+  --post-font: 'Barlow', var(--sans);
+  --display: 'Space Grotesk', var(--sans);
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 html[data-mode='light'] {
@@ -101,8 +122,8 @@ html[data-mode='dark'] {
 
 /* ---- Base ---- */
 body {
-  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
-  background: var(--main-bg); /* flat, single color — no overlay layer */
+  font-family: var(--sans);
+  background: var(--main-bg);
 }
 
 h1,
@@ -113,7 +134,7 @@ h5,
 h6,
 #sidebar .site-title,
 .post-preview .post-title {
-  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  font-family: var(--sans);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -126,96 +147,21 @@ a {
     text-decoration-color 0.2s ease;
 }
 
-a:hover {
-  color: var(--tech-accent-soft);
-  text-decoration-color: var(--tech-accent-soft);
+::selection {
+  color: var(--main-bg);
+  background: var(--heading-color);
 }
 
-/* ---- Sidebar / topbar ---- */
-#sidebar {
-  border-right: 1px solid var(--main-border-color);
+#main-wrapper :is(main, #tail-wrapper, #search-result-wrapper) a:hover {
+  color: var(--heading-color) !important;
+  border-bottom-color: currentColor;
 }
 
-#sidebar .nav-link {
-  border-radius: 0.6rem;
-}
-
-#sidebar .site-title a {
-  letter-spacing: 0;
-}
-
-#topbar-wrapper {
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--main-border-color);
-}
-
-/* ---- Post list cards ---- */
-.post-preview {
-  position: relative;
-  margin: 0 0 0.8rem;
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid var(--main-border-color);
-  border-radius: 0.8rem;
-  padding: 0.9rem 1.1rem 0.9rem 1.3rem;
-  background: var(--card-bg);
-  box-shadow: var(--post-card-shadow);
-  transition:
-    transform 0.24s ease,
-    border-color 0.24s ease,
-    box-shadow 0.24s ease;
-}
-
-.post-preview:hover {
-  transform: translateY(-2px);
-  border-color: var(--tech-accent);
-  box-shadow: var(--post-card-shadow-hover);
-}
-
-/* Chirpy renders the home card as Bootstrap card-body > h1.card-title +
-   div.card-text + div.post-meta. Kill the doubled card-body padding,
-   shrink the real title class, and stop meta being pushed to the bottom.
-   !important is needed to beat Bootstrap's my-2 / mb-3 / flex-grow-1. */
-#post-list .post-preview .card-body {
-  padding: 0;
-}
-
-#post-list .post-preview .card-title {
-  font-size: 1.15rem;
-  line-height: 1.3;
-  margin: 0 0 0.3rem !important;
-}
-
-/* excerpt removed from the list — auto-generated previews were noisy.
-   Cards are now just title + date/category.
-   Chirpy forces `#post-list .card .card-body .card-text { display: inherit
-   !important }` (specificity 1,3,0), so we out-specify it (1,4,0 via
-   .card-text.content) and use !important to win. */
-#post-list .card .card-body .card-text.content {
-  display: none !important;
-}
-
-#post-list .post-preview .post-meta {
-  flex-grow: 0 !important;
-  margin-top: 0.4rem;
-}
-
-#post-list .card-wrapper {
-  border: 0;
-  box-shadow: none;
-  background: transparent;
-}
-
-#post-list .post-preview::before {
-  display: none;
-}
-
-/* ---- Panel / category cards ---- */
-#panel-wrapper .card,
-.categories.card,
-.list-group-item {
-  border: 1px solid var(--main-border-color);
-  box-shadow: var(--card-shadow);
+main h1 {
+  font: 600 clamp(2rem, 4vw, 2.8rem)/1.16 var(--display);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 /* ---- Reading column ---- */
@@ -229,7 +175,8 @@ a:hover {
 }
 
 .content h2 {
-  font-size: 1.55rem;
+  font: 600 1.55rem/1.25 var(--display);
+  letter-spacing: -0.022em;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--main-border-color);
 }
@@ -243,68 +190,36 @@ a:hover {
   line-height: 1.78;
 }
 
-.content > p,
-.content > ul,
-.content > ol {
+:is(.content, .section-body) > :is(p, ul, ol) {
   margin-bottom: 1.15rem;
-}
-
-.post .post-title {
-  font-size: 2rem;
-  line-height: 1.22;
 }
 
 /* ---- Blockquote: quiet accent rail ---- */
 .content blockquote {
-  border-left: 0.2rem solid var(--tech-accent-soft);
+  border-left: 0.2rem solid var(--text-muted-color);
   background: var(--highlight-bg-color);
-  border-radius: 0 0.5rem 0.5rem 0;
+  border-radius: 0;
   padding: 0.6rem 1rem;
 }
 
 /* ---- Tables ---- */
 .content table thead {
-  border-bottom: 2px solid var(--tech-accent-soft);
+  border-bottom: 2px solid var(--text-muted-color);
 }
 
-/* ---- Tag pills ---- */
-.post-tag,
-#panel-wrapper .post-tag,
-#post-list .post-meta .post-tag,
+/* ---- Post metadata ---- */
 .post-tags .post-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.3rem 0.75rem;
-  margin: 0.28rem 0.42rem 0.28rem 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.74rem;
-  line-height: 1.3;
-  border: 1px solid var(--main-border-color);
-  border-radius: 2rem;
-  background: var(--card-bg);
+  padding: 0;
+  margin-right: 1rem;
+  font: 0.85rem var(--mono);
   color: var(--text-muted-color);
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease,
-    background 0.2s ease,
-    transform 0.2s ease;
-}
+  border: none;
+  border-bottom: 1px solid var(--link-underline-color);
+  border-radius: 0;
 
-.post-tag::before {
-  content: '#';
-  margin-right: 0.18rem;
-  font-weight: 600;
-  color: var(--tech-accent);
-  opacity: 0.8;
-}
-
-.post-tag:hover,
-#panel-wrapper .post-tag:hover,
-.post-tags .post-tag:hover {
-  border-color: var(--tech-accent);
-  color: var(--heading-color);
-  background: var(--card-hover-bg);
-  transform: translateY(-1px);
+  &:hover {
+    background: transparent;
+  }
 }
 
 /* ---- Code fonts ---- */
@@ -314,32 +229,25 @@ kbd,
 .highlight,
 .highlight code,
 .highlighter-rouge {
-  font-family: 'JetBrains Mono', 'Cascadia Code', monospace;
+  font-family: var(--mono);
 }
 
 kbd {
   border-color: var(--btn-border-color);
 }
 
-/* ============================================================
-   Code blocks — flat editorial card
-   - bordered card, subtle title bar lighter than the code pane
-   - no fake macOS window dots
-   - left-aligned language tag (mono / uppercase / muted)
-   - no line-number gutter, no red Rouge error rows
-   ============================================================ */
-
 .content div[class^='language-'].highlighter-rouge,
 .content > pre {
-  border: 1px solid var(--language-border-color);
-  border-radius: 0.7rem;
+  border: none;
+  box-shadow: none;
+  border-radius: 0.45rem;
   overflow: hidden;
   background: var(--highlight-bg-color);
 }
 
 .content div[class^='language-'].highlighter-rouge {
   position: relative;
-  margin: 1.25rem 0;
+  margin: 1rem 0 1.5rem;
 }
 
 /* ---- Bare code block: no header bar, no language label, no dot.
@@ -368,7 +276,8 @@ kbd {
   pointer-events: auto;
 }
 
-/* hide the language label, its icon and the old dot entirely */
+/* Keep only the copy action from Chirpy's code header. */
+.content div[class^='language-'].highlighter-rouge .code-header::before,
 .content div[class^='language-'].highlighter-rouge .code-header span {
   display: none;
 }
@@ -389,12 +298,13 @@ kbd {
 
 .content div[class^='language-'].highlighter-rouge .code-header button:hover {
   color: var(--heading-color);
-  border-color: var(--tech-accent-soft);
+  border-color: var(--text-muted-color);
 }
 
 /* inner code surface (fenced blocks) */
 .content div[class^='language-'].highlighter-rouge .highlight {
   margin: 0;
+  padding: 0;
   border: 0;
   border-radius: 0;
   background: var(--highlight-bg-color);
@@ -413,8 +323,9 @@ kbd {
 }
 
 .content div[class^='language-'].highlighter-rouge .highlight table td {
-  padding: 0;
+  padding: 0 !important;
   border: 0;
+  background: transparent;
 }
 
 /* remove the line-number gutter entirely */
@@ -427,33 +338,16 @@ kbd {
 }
 
 .content div[class^='language-'].highlighter-rouge .highlight pre,
-.content div[class^='language-'].highlighter-rouge .highlight .rouge-code pre {
-  margin: 0;
-  padding: 0.9rem 1.1rem;
-  line-height: 1.62;
-}
-
-/* standalone <pre> is its own card */
 .content > pre {
-  padding: 0.9rem 1.1rem;
+  margin: 0;
+  padding: 1rem 1.2rem;
+  font-size: clamp(0.8rem, 0.75rem + 0.15vw, 0.875rem);
   line-height: 1.62;
+}
+
+.content > pre {
+  margin: 1rem 0 1.5rem;
   overflow-x: auto;
-}
-
-/* comments: italic + slightly receded so structure pops */
-.content .highlight .c,
-.content .highlight .c1,
-.content .highlight .cm,
-.content .highlight .cd,
-.content .highlight .cp {
-  font-style: italic;
-  opacity: 0.82;
-}
-
-/* neutral text-selection inside code */
-.content div[class^='language-'].highlighter-rouge ::selection,
-.content > pre ::selection {
-  background: rgb(120 132 148 / 30%);
 }
 
 /* slim, neutral horizontal scrollbar for long lines */
@@ -489,148 +383,47 @@ kbd {
   background: transparent;
 }
 
-/* Bulletproof kill of Rouge's red "error token" rows.
-   Fires when a fence language (e.g. `http`) can't be parsed and paints
-   unparsed text on a red background — render it as plain code instead. */
-.content .highlight .err,
-.highlight .err,
-.rouge-code .err,
-pre .err {
-  background-color: transparent !important;
-  color: inherit !important;
-}
+/* Rouge tokens. Keep identifiers and punctuation neutral. */
+html .content .highlight span[class] {
+  color: var(--text-color);
+  background-color: transparent;
+  font-weight: 400;
 
-/* ---- Softened, desaturated syntax palette ----
-   Calmer than default Rouge so it sits inside the monochrome design,
-   but tokens stay distinguishable for reading code.
-   Prefixed with `html` so it ties Chirpy's `html[data-mode=...]` token
-   rules on specificity and wins on source order. */
-html .content .highlight {
-  .n,
-  .nn,
-  .nv,
-  .vi,
-  .vc,
-  .vg,
-  .py {
-    color: var(--text-color);
+  &:is(.na, .nl, .nt) {
+    color: var(--syntax-key);
   }
 
-  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss {
-    color: var(--syn-str);
+  &:is(.k, .kd, .kn, .kp, .kr, .kt, .kv, .ow) {
+    color: var(--syntax-keyword);
   }
 
-  .na, .nt, .nl, .nb, .bp, .nc, .nf, .fm {
-    color: var(--syn-key);
+  &:is(.nf, .fm, .nc, .nb, .bp) {
+    color: var(--syntax-function);
   }
 
-  .k, .kc, .kd, .kn, .kp, .kr, .kt, .kv, .ow {
-    color: var(--syn-kw);
+  &:is(.nv, .vi, .vc, .vg) {
+    color: var(--syntax-variable);
   }
 
-  .c, .c1, .cm, .cd, .cp, .cs, .ch, .cpf {
-    color: var(--syn-com);
+  &:is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx, .dl) {
+    color: var(--syntax-string);
   }
 
-  .m, .mb, .mf, .mh, .mi, .il, .mo, .mx {
-    color: var(--syn-num);
+  &:is(.kc, .no, .m, .mb, .mf, .mh, .mi, .mo, .il) {
+    color: var(--syntax-value);
   }
 
-  .o, .p, .pi {
-    color: var(--syn-op);
+  &:is(.c, .c1, .cm, .cd, .cp, .cs, .ch, .cpf) {
+    color: var(--text-muted-color);
+    font-style: italic;
   }
 }
 
-/* ---- Entry animations (subtle) ---- */
-#main-wrapper {
-  animation: fade-in-up 0.5s ease both;
+/* Rouge gives plain YAML values and the words inside quotes the same class. */
+html .content .language-yaml .highlight .pi + .s {
+  color: var(--syntax-keyword);
 }
 
-#topbar-wrapper {
-  animation: fade-in-down 0.45s ease both;
-}
-
-.post-preview {
-  opacity: 0;
-  animation: card-enter 0.55s ease forwards;
-}
-
-.post-preview:nth-of-type(2) {
-  animation-delay: 0.06s;
-}
-
-.post-preview:nth-of-type(3) {
-  animation-delay: 0.12s;
-}
-
-.post-preview:nth-of-type(4) {
-  animation-delay: 0.18s;
-}
-
-.post-preview:nth-of-type(5) {
-  animation-delay: 0.24s;
-}
-
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-in-down {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes card-enter {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #main-wrapper,
-  #topbar-wrapper,
-  .post-preview {
-    animation: none;
-    opacity: 1;
-  }
-}
-
-/* ---- Responsive ---- */
 @media (max-width: 849px) {
-  .post-preview {
-    padding: 0.85rem 0.9rem 0.85rem 1.1rem;
-    border-radius: 0.75rem;
-    transform: none;
-  }
-
-  .post-preview:hover {
-    transform: none;
-    box-shadow: var(--post-card-shadow);
-  }
-
-  .content h2 {
-    font-size: 1.4rem;
-  }
-
-  .post .post-title {
-    font-size: 1.65rem;
-  }
+  .content h2 { font-size: 1.35rem; }
 }

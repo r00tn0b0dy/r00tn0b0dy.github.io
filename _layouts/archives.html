@@ -1,0 +1,20 @@
+---
+layout: page
+---
+
+{% assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+{% for year in years %}
+  <section>
+    <h2>{{ year.name }}</h2>
+    <ol class="index-list">
+      {% for post in year.items %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            {{ post.short_title | default: post.title | escape }}
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d' }}</time>
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+{% endfor %}

@@ -1,28 +1,19 @@
 ---
-title: "ROCSC Final Web Solves"
+title: "ROCSC 2026 finals"
+summary: "My web solves for Underground Forum, Depressionfest, and zeroxss."
 date: 2026-05-13 12:00:00 +0300
 tags: [CTF, ROCSC2026, Web]
 categories: [CTF, Writeups]
 ctf: "ROCSC Finals 2026"
 ---
 
-## Overview
-
-This post covers web challenges from **ROCSC Final 2026**.
-
-
+{{ page.summary }}
+{: #overview .post-intro }
 
 ## Underground Forum
 
-**Metadata**
-
-```yaml
-title: "Underground Forum writeup"
-category: web
-author: "Shad"
-```
-
-### Summary
+Web · Author **Shad**
+{: #summary .challenge-credit }
 
 Underground Forum looks like a small Next.js forum with reported replies reviewed by an admin bot. Replies are sanitized before rendering, so the useful bug is not a direct stored XSS in the reply body. The real primitive is that the report system stores the reporter's `session_token`, and the bot later replays that stored value as a request header while visiting the reported reply.
 
@@ -200,15 +191,8 @@ flag=FLAG{...}; admin_session=admin_...; role=admin
 
 ## Depressionfest / October CMS
 
-**Metadata**
-
-```yaml
-title: "depressionfest writeup"
-category: web
-author: "Mal"
-```
-
-### Summary
+Web · Author **Mal**
+{: #summary-1 .challenge-credit }
 
 The challenge is an October CMS `4.1.9` instance backed by MariaDB. The default backend account is `test:test`, but it is not a superuser. The first stage is to recover the live database password and promote that backend user by updating `backend_users.is_superuser`. The second stage is command execution through database-backed CMS template content, which is needed because the final flag is created under a randomized path and chmoded to `000`.
 
@@ -377,15 +361,8 @@ http://127.0.0.1:8000/pagewithcode?cmd=cat+/home/ctf/flag/*/*/*/flag.txt
 
 ## zeroxss
 
-**Metadata**
-
-```yaml
-title: "zeroxss writeup"
-category: web
-author: "Mtib"
-```
-
-### Summary
+Web · Author **Mtib**
+{: #summary-2 .challenge-credit }
 
 `zeroxss` is a web challenge split across two subdomains:
 

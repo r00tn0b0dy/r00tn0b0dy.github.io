@@ -1,0 +1,15 @@
+---
+layout: page
+---
+
+{% assign tags = site.tags | sort %}
+<ul class="index-list">
+  {% for tag in tags %}
+    <li>
+      <a href="{{ tag.first | slugify | url_encode | prepend: '/tags/' | append: '/' | relative_url }}">
+        {{ tag.first | escape }}
+        <span>{{ tag.last.size }} post{% if tag.last.size != 1 %}s{% endif %}</span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>

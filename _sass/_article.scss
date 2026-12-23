@@ -1,0 +1,188 @@
+main > article[data-toc] {
+  padding-inline: 0 !important;
+  font-family: var(--post-font);
+
+  > header {
+    padding-block: clamp(1.75rem, 3.5vw, 2.5rem) 1.35rem;
+    border-bottom: 1px solid var(--main-border-color);
+
+    h1 {
+      margin: 0;
+      font: 600 clamp(1.95rem, 4.2vw, 2.85rem)/1.12 var(--post-font);
+      letter-spacing: -0.025em;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.7rem;
+      align-items: baseline;
+      margin-top: 1rem;
+      font-size: 0.94rem;
+      line-height: 1.5;
+
+      time, em { font-weight: 500; }
+      > .d-flex { gap: 0.7rem; }
+
+      > span + span::before, > .d-flex::before, > .d-flex > div::before {
+        content: '·';
+        padding: 0 0.7rem 0 0;
+      }
+
+      > .d-flex::before { padding: 0; }
+    }
+  }
+
+  > .content {
+    font-size: clamp(1.0625rem, 1rem + 0.16vw, 1.15rem);
+    margin-top: 1.4rem;
+
+    > :first-child { margin-top: 0; }
+    p, li { line-height: 1.68; }
+    p { text-wrap: pretty; }
+
+    h2, h3, h4 {
+      font-family: var(--post-font);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      text-wrap: pretty;
+      scroll-margin-top: 2rem;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 2.5vw, 1.85rem);
+      padding-bottom: 0;
+      border: 0;
+      margin-block: 2.75rem 1rem;
+    }
+
+    .article-links, .post-intro {
+      scroll-margin-top: 2rem;
+      + h2 { margin-top: 2rem; }
+    }
+
+    .article-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.4rem;
+      font: 400 0.94rem/1.5 var(--sans);
+
+      a {
+        color: var(--text-color);
+        border-bottom: 1px solid var(--link-underline-color);
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    h2:has(+ .challenge-credit, + .section-body > .challenge-credit) { margin-bottom: 0.3rem; }
+
+    h2 ~ h2:has(+ .challenge-credit, + .section-body > .challenge-credit) {
+      border-top: 1px solid var(--main-border-color);
+      padding-top: 2rem;
+    }
+
+    .challenge-credit {
+      margin: 0 0 1.15rem;
+      color: var(--text-muted-color);
+      font: 400 0.9rem/1.5 var(--sans);
+      scroll-margin-top: 7rem;
+
+      strong {
+        color: var(--text-color);
+        font-weight: 500;
+      }
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      margin-block: 2rem 0.65rem;
+    }
+
+    h4 { font-size: 1.15rem; }
+
+    code.highlighter-rouge {
+      font-size: 0.82em;
+      color: var(--text-color);
+      padding: 0.1em 0.3em;
+      border-radius: 0.2rem;
+    }
+  }
+}
+
+// The heading ID remains the link target. Show only the fold control.
+main article[data-toc] .content :is(h2, h3, h4) > a.anchor {
+  display: none;
+}
+
+.section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  vertical-align: top;
+}
+
+.section-toggle::after, .code-fold > summary::after {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid var(--text-muted-color);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+.section-toggle[aria-expanded='true']::after,
+.code-fold[open] > summary::after {
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.section-toggle:hover::after, .code-fold > summary:hover::after { border-color: currentColor; }
+
+.content .code-fold {
+  margin: 1rem 0 1.5rem;
+  border-radius: 0.45rem;
+  background: var(--highlight-bg-color);
+
+  > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.2rem;
+    font: 400 0.86rem/1.5 var(--mono);
+    color: var(--text-muted-color);
+    cursor: pointer;
+    &::-webkit-details-marker { display: none; }
+    &:hover { color: var(--heading-color); }
+  }
+
+  &[open] > summary { border-bottom: 1px solid var(--main-border-color); }
+  > div[class^='language-'].highlighter-rouge { margin: 0; }
+}
+
+.section-toggle:focus-visible, .code-fold > summary:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+main article[data-toc] h2#overview {
+  color: var(--text-muted-color);
+  font: 400 0.82rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+}
+
+@media (max-width: 650px) {
+  main > article[data-toc] > header .post-meta {
+    font-size: 0.86rem;
+    > .d-flex { flex-basis: 100%; justify-content: flex-start !important; }
+    > .d-flex::before { display: none; }
+  }
+}

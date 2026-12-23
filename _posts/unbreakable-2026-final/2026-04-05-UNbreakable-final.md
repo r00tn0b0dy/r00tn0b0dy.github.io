@@ -1,5 +1,7 @@
 ---
 title: "UNbreakable 2026 Final Write-Ups"
+short_title: "UNbreakable 2026 finals"
+summary: "Both farenheit and speakeasy hinged on server-side logic bugs."
 date: 2026-04-09 12:00:00 +0300
 tags: [CTF, UNbreakable2026]
 categories: [CTF, Writeups]

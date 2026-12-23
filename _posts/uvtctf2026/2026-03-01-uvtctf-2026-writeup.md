@@ -1,5 +1,7 @@
 ---
 title: "UVTCTF 2026 CTF Write-Ups"
+short_title: "UVTCTF 2026"
+summary: "Sea-Side Contraband (web) and satellua (reverse engineering)."
 date: 2026-03-01 12:00:00 +0200
 tags: [CTF, UVTCTF2026]
 categories: [CTF, Writeups]

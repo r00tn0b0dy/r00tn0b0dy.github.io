@@ -1,1 +1,12 @@
-<!-- Trending Tags disabled -->
+{% if site.tags.size > 0 %}
+  <section class="search-topics">
+    <h2>Browse by tag</h2>
+    <div class="entry-tags">
+      {% assign topics = site.tags | sort %}
+      {% for topic in topics limit: 10 %}
+        {% assign tag = topic | first %}
+        <a href="{{ tag | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag | downcase | escape }}</a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

@@ -1,0 +1,25 @@
+---
+---
+{% assign icons = '/assets/img/favicons' | relative_url %}
+{
+  "name": {{ site.title | jsonify }},
+  "short_name": {{ site.title | jsonify }},
+  "description": {{ site.description | strip | jsonify }},
+  "icons": [
+    {
+      "src": "{{ icons }}/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "{{ icons }}/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "{{ '/index.html' | relative_url }}",
+  "theme_color": "#17181a",
+  "background_color": "#17181a",
+  "display": "fullscreen"
+}

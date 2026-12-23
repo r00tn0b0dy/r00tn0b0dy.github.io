@@ -1,0 +1,36 @@
+---
+layout: default
+---
+
+<article class="about-page">
+  <header class="profile-hero">
+    <div class="profile-copy">
+      <h1>{{ page.title | escape }}</h1>
+      <div id="profile">{{ page.bio | markdownify }}</div>
+      <ul class="certifications" id="certifications" aria-label="Certifications">
+        {% for certification in page.certifications %}
+          <li>{{ certification | escape }}</li>
+        {% endfor %}
+      </ul>
+      <div id="contact" class="profile-contacts">
+        <a href="{{ site.social.links[0] }}">
+          GitHub
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 16 16 4M5 4h11v11"/>
+          </svg>
+        </a>
+        <a href="{{ '/archives/' | relative_url }}">
+          CTF writeups
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M2 10h16M11 3l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    {% include odin.html %}
+  </header>
+
+  <div class="content">
+    {{ content }}
+  </div>
+</article>
