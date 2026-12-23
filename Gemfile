@@ -2,7 +2,8 @@
 
 source "https://rubygems.org"
 
-gem "jekyll-theme-chirpy", "~> 7.4", ">= 7.4.1"
+# The custom topbar uses the single theme button and data-mode API from 7.5.
+gem "jekyll-theme-chirpy", "7.5.0"
 
 gem "html-proofer", "~> 5.0", group: :test
 
