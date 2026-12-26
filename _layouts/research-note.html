@@ -1,0 +1,14 @@
+---
+layout: default
+---
+
+<article class="research-note">
+  <header>
+    <p>{{ page.project | escape }} <span aria-hidden="true">·</span> {{ page.period | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="content">
+    {{ content }}
+  </div>
+  <a class="research-index-link" href="{{ '/research/' | relative_url }}">All research</a>
+</article>

@@ -194,26 +194,12 @@ main h1.dynamic-title {
   .ascii-name { display: block; }
 }
 
-// The original artwork is portrait. Turn the whole image so the window is upright.
 .intro-art {
-  position: relative;
-  flex: 0 0 48%;
-  aspect-ratio: 1198 / 466;
-  overflow: hidden;
-  mask-image: radial-gradient(ellipse 52% 85%, #000 65%, transparent 98%);
-  opacity: 0.92;
-  mix-blend-mode: var(--art-blend);
-
-  img {
-    position: absolute;
-    width: auto;
-    max-width: none;
-    height: calc(1198 / 466 * 100%);
-    left: 100%;
-    transform-origin: top left;
-    transform: rotate(90deg);
-    filter: var(--art-ink);
-  }
+  flex-shrink: 0;
+  width: 48%;
+  height: auto;
+  opacity: 0.8;
+  filter: grayscale(1) var(--art-ink);
 }
 
 .post-toolbar {
@@ -530,26 +516,14 @@ main .categories.card {
 }
 
 @media (max-width: 849px) {
-  body[sidebar-display] {
-    overflow: hidden;
-  }
-
   .site-nav {
     min-height: 4rem;
     gap: 1rem;
-
-    nav { display: none; }
   }
 
+  .site-nav #sidebar-trigger { display: none; }
   .site-actions { gap: 0.15rem; margin-right: -0.65rem; }
   .site-actions :is(a, button) { width: 2.75rem; height: 2.75rem; }
-
-  #sidebar-trigger {
-    min-height: 2.75rem;
-    padding-inline: 0.5rem;
-    margin-inline: -0.5rem;
-    font-size: 1.2rem;
-  }
 
   .post-entry {
     padding-block: 1.2rem;
@@ -592,6 +566,19 @@ main .categories.card {
   #search {
     width: 46%;
     kbd { display: none; }
+  }
+}
+
+@media (max-width: 480px) {
+  body[sidebar-display] { overflow: hidden; }
+  .site-nav nav { display: none; }
+
+  .site-nav #sidebar-trigger {
+    display: block;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    margin-inline: -0.5rem;
+    font-size: 1.2rem;
   }
 }
 

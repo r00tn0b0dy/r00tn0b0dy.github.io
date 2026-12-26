@@ -2,6 +2,7 @@
 layout: about
 icon: fas fa-info-circle
 order: 1
+nav: true
 bio: |
   I'm **r00tn0b0dy** (IEK), a penetration tester at NN Digital Hub and an independent security researcher.
 
@@ -12,7 +13,7 @@ certifications: [CRTO, CRTL, CWEE, CPTS, BSCP]
 linkedin: https://www.linkedin.com/in/iosif-el-kharoubi-607482233/
 ---
 
-<section class="disclosures" markdown="1">
+<section class="disclosures" id="security-research" markdown="1">
 
 ## Collaborations & Disclosures
 
@@ -24,37 +25,12 @@ Reported and validated vulnerabilities to
 - Proton
 - SAP
 - TBI Bank
-- Trezor
+- <span id="trezor-advisory">Trezor</span>
 - WithSecure
 
-{% include beetle.html %}
+[CVEs and writeups →]({{ '/research/' | relative_url }}){: #cves }
 
-</section>
-
-<section markdown="1">
-
-## CVEs & Advisories
-{: #security-research }
-
-Twig Template Engine
-: [CVE-2026-47730](https://security.snyk.io/vuln/SNYK-PHP-TWIGTWIG-16775465)
-  [CVE-2026-47732](https://vuldb.com/vuln/369066)
-  [CVE-2026-48805](https://security.snyk.io/vuln/SNYK-PHP-TWIGTWIG-17111491)
-  [CVE-2026-48806](https://security.snyk.io/vuln/SNYK-PHP-TWIGTWIG-17111518)
-
-SAP UI5 Web Components
-: [CVE-2026-44767](https://www.sentinelone.com/vulnerability-database/cve-2026-44767/)
-  [CVE-2026-66771](https://www.cve.org/CVERecord?id=CVE-2026-66771)
-
-October CMS
-: [CVE-2026-46696](https://nvd.nist.gov/vuln/detail/CVE-2026-46696)
-
-Winter CMS
-: [CVE-2026-54256](https://github.com/wintercms/winter/security/advisories/GHSA-3277-h8g9-qj5f)
-
-Trezor
-: [Missing details in simple Cardano transactions](https://trezor.io/vulnerability/cardano-output-datum-and-reference-script-not-shown-in-simple-transactions){: #trezor-advisory }
-{: #cves .research-links }
+{% comment %}{% include beetle.html %}{% endcomment %}
 
 </section>
 

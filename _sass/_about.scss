@@ -73,13 +73,39 @@
 
   .odin-art svg, .beetle-art span { color: #e76f3b; }
 
+  .odin {
+    margin: 0;
+
+    figcaption {
+      margin-top: 0.85rem;
+      text-align: center;
+      text-wrap: balance;
+      color: var(--text-muted-color);
+      font: italic 400 clamp(0.8125rem, 1.65vw, 0.94rem)/1.5 var(--post-font);
+    }
+
+    q { quotes: '“' '”'; }
+    em { color: var(--text-color); font-weight: 500; }
+
+    cite {
+      display: block;
+      margin-top: 0.5rem;
+      font: 400 0.75rem/1.5 var(--mono);
+      letter-spacing: 0.07em;
+    }
+
+    a {
+      color: inherit;
+      border-bottom: 1px solid var(--link-underline-color);
+    }
+  }
+
   // 112 columns by 53 lines. Keep the orange marks aligned as the text scales.
   .odin-art {
     position: relative;
     container-type: inline-size;
     aspect-ratio: 112 / 93.28;
     width: 100%;
-    margin: 0;
 
     pre {
       position: absolute;
@@ -145,10 +171,24 @@
     }
 
     .beetle-art {
-      grid-area: 1 / 2 / 4;
+      grid-area: 1 / 2 / 5;
       justify-self: center;
       font-size: clamp(4.5px, 0.53vw, 5.55px);
       line-height: 1.125;
+    }
+
+    &:not(:has(.beetle-art)) {
+      grid-template-columns: 1fr;
+
+      @media (min-width: 860px) {
+        grid-template-columns: minmax(19rem, 0.8fr) 1.2fr;
+
+        ul {
+          grid-area: 1 / 2 / 4;
+          max-width: none;
+          row-gap: 0.85rem;
+        }
+      }
     }
 
     @media (max-width: 740px) {
@@ -168,31 +208,6 @@
     }
   }
 
-  .research-links {
-    grid-template-columns: 14rem minmax(0, 1fr);
-
-    dd {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem 1.1rem;
-    }
-
-    a {
-      color: var(--text-color);
-      border-bottom: 1px solid var(--link-underline-color);
-      font: 400 0.875rem/1.6 var(--mono);
-    }
-
-    #trezor-advisory {
-      font: inherit;
-      border: 0;
-      text-decoration: underline 1px var(--link-underline-color);
-      text-underline-offset: 0.3em;
-      text-wrap: balance;
-      &:hover { text-decoration-color: currentColor; }
-    }
-  }
-
   .about-highlights {
     display: grid;
     grid-template-columns: 30% minmax(0, 1fr);
@@ -208,7 +223,6 @@
   .results { grid-template-columns: max-content 1fr; }
 
   @media (max-width: 930px) {
-    .research-links { grid-template-columns: 13rem minmax(0, 1fr); }
     .about-highlights { grid-template-columns: 15rem 1fr; }
   }
 
@@ -220,15 +234,30 @@
     }
 
     .profile-copy, #profile { display: contents; }
-    .odin-art { grid-column: 2; grid-row: 1 / 3; }
+    .odin {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      justify-self: center;
+      width: min(100%, 10rem);
+
+      figcaption {
+        margin-block: 0.6rem 0.85rem;
+        font-size: clamp(0.8rem, 3.5vw, 0.94rem);
+      }
+
+      q span { display: none; }
+      cite { margin-top: 0.25rem; }
+    }
+
+    .profile-copy h1 { align-self: end; }
+    #profile p:first-child { align-self: start; }
     #profile p + p, .certifications, .profile-contacts { grid-column: 1 / -1; }
     .certifications { margin-top: 0.1rem; }
 
     .about-highlights { grid-template-columns: 1fr; }
-    .research-links #trezor-advisory { font-size: 1rem; }
     .content h2 { font-size: 1.4rem; margin-bottom: 1rem; }
 
-    .content :is(.research-links, .results) {
+    .content .results {
       grid-template-columns: 1fr;
       row-gap: 0.2rem;
 

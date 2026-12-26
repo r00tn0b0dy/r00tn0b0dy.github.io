@@ -20,7 +20,7 @@
     menu.setAttribute('aria-expanded', 'false');
     menu.focus();
   });
-  matchMedia('(min-width: 850px)').addEventListener('change', () => {
+  matchMedia('(min-width: 481px)').addEventListener('change', () => {
     if (main.inert) mask.click();
   });
 

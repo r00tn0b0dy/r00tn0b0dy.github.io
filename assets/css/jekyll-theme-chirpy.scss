@@ -11,6 +11,7 @@
 @use 'blog';
 @use 'article';
 @use 'about';
+@use 'research';
 
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600&display=swap');
 
@@ -64,7 +65,6 @@
   --syntax-string: #356540;
   --syntax-value: #8a521d;
   --art-ink: invert(1);
-  --art-blend: multiply;
 }
 
 @mixin theme-dark {
@@ -86,8 +86,7 @@
   --syntax-variable: #9dc9ce;
   --syntax-string: #a2c89b;
   --syntax-value: #e2b474;
-  --art-ink: none;
-  --art-blend: screen;
+  --art-ink: invert(0);
 }
 
 html {
