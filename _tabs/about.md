@@ -20,7 +20,7 @@ linkedin: https://www.linkedin.com/in/iosif-el-kharoubi-607482233/
 Reported and validated vulnerabilities to
 
 - FlowCrypt
-- Microsoft
+- [Microsoft](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-114155 "Microsoft’s acknowledgment for CVE-2026-114155")
 - NN Group
 - Proton
 - SAP
