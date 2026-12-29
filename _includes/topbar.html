@@ -56,8 +56,18 @@
                                                                                             Y8888P"</pre>
         <p class="intro-role">Penetration tester &amp; security researcher</p>
       </div>
-      <img class="intro-art" src="{{ '/assets/img/odin-eclipse.png' | relative_url }}"
-        alt="One-eyed Odin beneath a wide hat, framed by an eclipse" width="2022" height="778" fetchpriority="high">
+      <figure class="eye-study">
+        {% include print.html
+          scene="odin-eye"
+          alt="Odin studies the eye he will give for knowledge as it hovers over his palm."
+        %}
+        <figcaption aria-label="Linux manual pages">
+          {% assign calls = 'open read close' | split: ' ' %}
+          {% for call in calls %}
+            <a href="https://man7.org/linux/man-pages/man2/{{ call }}.2.html">{{ call }}(2)</a>
+          {% endfor %}
+        </figcaption>
+      </figure>
     </div>
   {% endif %}
 

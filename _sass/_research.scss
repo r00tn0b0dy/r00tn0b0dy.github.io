@@ -11,49 +11,11 @@
   }
 }
 
-.research-index { padding-top: 1.5rem; }
-
-.research-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-
-  h1 { white-space: nowrap; }
-
-  .ash-art {
-    container-type: inline-size;
-    display: grid;
-    place-items: center;
-    width: min(46%, 16rem);
-
-    // Keep each drawing on a fixed grid of monospace cells.
-    pre {
-      margin: 0;
-      padding: 0;
-      overflow: visible;
-      background: transparent;
-      color: var(--text-color);
-      font: 400 3.04cqw/1.08 var(--mono);
-      letter-spacing: 0.03em;
-      white-space: pre;
-      font-variant-ligatures: none;
-      user-select: none;
-    }
-
-    span { color: #e76f3b; }
-    .ash-small { display: none; }
-
-    // Use fewer columns when the full drawing would fall below 6px.
-    @container (max-width: 12rem) {
-      .ash-full { display: none; }
-      .ash-small { display: block; font-size: 4.2cqw; }
-    }
-  }
-}
+.research-index { padding-top: 0; }
 
 .research-list {
-  margin: 1.5rem 0 0;
+  border-top: 1px solid var(--main-border-color);
+  margin: 0;
   padding: 0;
   list-style: none;
 
@@ -66,7 +28,6 @@
   }
 
   li + li { border-top: 1px solid var(--main-border-color); }
-  li:first-child { padding-top: 0.5rem; }
 
   .project {
     font-size: 1.08rem;

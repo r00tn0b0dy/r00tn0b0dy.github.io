@@ -1,0 +1,14 @@
+{% assign print_path = '/assets/img/prints/' | append: include.scene | relative_url %}
+{% assign print_width = include.width | default: 384 %}
+<picture>
+  <source media="(max-width: 369px)" srcset="{{ print_path }}-240.png" width="240" height="160">
+  <source media="(max-width: 979px)" srcset="{{ print_path }}-288.png" width="288" height="192">
+  {% comment %}Keep the newline after img so Chirpy skips the article lightbox wrapper.{% endcomment %}
+  <img
+    src="{{ print_path }}-{{ print_width }}.png"
+    width="{{ print_width }}"
+    height="256"
+    fetchpriority="high"
+    alt="{{ include.alt | escape }}"
+  >
+</picture>

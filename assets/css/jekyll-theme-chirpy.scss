@@ -64,7 +64,8 @@
   --syntax-variable: #395f72;
   --syntax-string: #356540;
   --syntax-value: #8a521d;
-  --art-ink: invert(1);
+  // Reverse the print's lightness while preserving its ink colors.
+  --art-ink: invert(1) hue-rotate(180deg);
 }
 
 @mixin theme-dark {

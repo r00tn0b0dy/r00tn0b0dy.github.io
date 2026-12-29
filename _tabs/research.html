@@ -9,8 +9,21 @@ description: CVE writeups and public advisories for Microsoft .NET, Twig, SAP UI
 {% assign notes = site.pages | where: 'layout', 'research-note' | sort: 'order' %}
 <article class="research-index">
   <header class="research-header">
-    <h1>{{ page.title }}</h1>
-    {% include ash.html %}
+    <div>
+      <h1>{{ page.title }}</h1>
+      <p>CVE writeups and public advisories</p>
+    </div>
+    <figure class="ink-print">
+      {% include print.html
+        scene="thought-and-memory"
+        width="512"
+        alt="A raven waits on Odin’s spear, beside his hat, and looks out at a second raven still far away."
+      %}
+      <figcaption>
+        <a href="https://en.wikisource.org/wiki/Page:The_Elder_Edda_and_the_Younger_Edda_-_tr._Thorpe_-_1907.djvu/47"
+          title="“I fear for Hugin, that he come not back, yet more anxious am I for Munin.” Odin’s ravens, Thought and Memory, in Grímnismál">I fear more for Memory</a>
+      </figcaption>
+    </figure>
   </header>
   <ul class="research-list">
     {% for note in notes %}
