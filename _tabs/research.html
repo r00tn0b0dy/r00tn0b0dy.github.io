@@ -28,25 +28,21 @@ description: CVE writeups and public advisories for Microsoft .NET, Twig, SAP UI
   <ul class="research-list">
     {% for note in notes %}
       <li>
+        <h2><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h2>
         <span class="project">{{ note.project | escape }}</span>
-        <div>
-          <h2><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h2>
-          <div class="references">
-            {% for record in note.cves %}
-              <a href="{{ record[1] | escape }}">{{ record[0] }}</a>
-            {% endfor %}
-          </div>
+        <div class="references">
+          {% for record in note.cves %}
+            <a href="{{ record[1] | escape }}">{{ record[0] | escape }}</a>
+          {% endfor %}
         </div>
       </li>
     {% endfor %}
     <li id="trezor-advisory">
+      <h2>
+        <a href="https://trezor.io/vulnerability/cardano-output-datum-and-reference-script-not-shown-in-simple-transactions">Missing details in simple Cardano transactions <span aria-hidden="true">↗</span></a>
+      </h2>
       <span class="project">Trezor</span>
-      <div>
-        <h2>
-          <a href="https://trezor.io/vulnerability/cardano-output-datum-and-reference-script-not-shown-in-simple-transactions">Missing details in simple Cardano transactions <span aria-hidden="true">↗</span></a>
-        </h2>
-        <div class="references">Vendor advisory</div>
-      </div>
+      <div class="references">Vendor advisory</div>
     </li>
   </ul>
 </article>

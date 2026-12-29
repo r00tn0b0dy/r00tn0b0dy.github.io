@@ -5,12 +5,14 @@ html {
 
 // The theme gives the header, article and footer different Bootstrap gutters.
 // Keep one column for all three and use the drawer only on small screens.
+$column-width: 61rem;
+
 #main-wrapper {
   margin-left: 0;
 
   > .container {
     width: calc(100% - clamp(2.5rem, 9vw, 7rem));
-    max-width: 61rem;
+    max-width: $column-width;
     padding-inline: 0 !important;
 
     > .row > :is(main, #tail-wrapper) {
@@ -101,6 +103,7 @@ main h1.dynamic-title {
 }
 
 .site-nav {
+  position: relative;
   justify-content: space-between;
   min-height: 4.5rem;
   border-bottom: 1px solid var(--main-border-color);
@@ -114,6 +117,69 @@ main h1.dynamic-title {
   nav {
     gap: clamp(1.2rem, 2.6vw, 2rem);
     font-size: 0.95rem;
+  }
+}
+
+// On narrow screens the two pairs give way to a single mark on the nav rule.
+.pixel-margins {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 120px;
+  margin-left: -60px;
+  color: var(--text-color);
+  pointer-events: none;
+
+  svg {
+    display: none;
+    overflow: visible;
+    fill: currentColor;
+    shape-rendering: crispEdges;
+  }
+
+  .divider { display: block; width: 100%; opacity: 0.72; }
+
+  @media (min-width: 980px) {
+    width: 160px;
+    margin-left: -80px;
+    bottom: -18px;
+  }
+
+  @media (min-width: 1200px) {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, $column-width) 1fr;
+    align-items: center;
+    overflow: clip;
+    color: var(--text-muted-color);
+
+    .divider { display: none; }
+
+    .left, .right {
+      display: block;
+      position: relative;
+      grid-row: 1;
+      opacity: 0.64;
+    }
+
+    .left {
+      grid-column: 1;
+      width: min(73%, 100% - 36px, 384px);
+      top: 9%;
+    }
+
+    .right {
+      grid-column: 3;
+      justify-self: end;
+      width: min(63%, 336px);
+      top: -22%;
+    }
+
+    .left.echo { top: -36%; opacity: 0.38; }
+    .right.echo { top: 23%; opacity: 0.41; }
   }
 }
 

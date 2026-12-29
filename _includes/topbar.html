@@ -6,6 +6,9 @@
 
 <header class="site-header">
   <div class="site-nav">
+    {% if page.url == '/' or page.url == '/research/' or page.url == '/about/' %}
+      {% include pixel-margins.html %}
+    {% endif %}
     <button id="sidebar-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar" type="button">
       <i class="fa-solid fa-bars" aria-hidden="true"></i>
     </button>
