@@ -218,7 +218,7 @@ main h1.dynamic-title {
   padding-block: 1.8rem 2rem;
 }
 
-// Each size is dithered separately. Keep the ink at its native pixel size.
+// Keep the dithered dots sharp at native size and on high-density screens.
 .eye-study, .ink-print {
   margin: 0;
 
@@ -240,6 +240,8 @@ main h1.dynamic-title {
   width: 460px;
   max-width: 100%;
   padding-top: 24px;
+
+  img { transition-property: filter; }
 
   // The graph paper and lens sit behind the woodcut.
   &::before, &::after {
@@ -282,6 +284,11 @@ main h1.dynamic-title {
   @media (max-width: 979px) {
     width: 344px;
     padding-top: 40px;
+    // Scale the desktop print so the finer dots on Odin's face survive.
+    img { width: 288px; }
+    @media (resolution < 1.5dppx) {
+      img { image-rendering: auto; }
+    }
     &::before { inset: 40% 10% 6% 4%; }
     &::after { top: 7%; left: 25%; }
     figcaption { top: 0; left: 4%; font-size: 0.8rem; }
@@ -290,6 +297,7 @@ main h1.dynamic-title {
   @media (max-width: 369px) {
     width: 280px;
     padding-top: 46px;
+    img { width: 240px; }
     &::after { left: 28%; }
     figcaption { font-size: 0.75rem; }
   }
