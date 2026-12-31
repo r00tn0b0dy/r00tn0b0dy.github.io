@@ -377,14 +377,7 @@ main h1.dynamic-title {
 // Keep the plain heading for screen readers and browsers without container units.
 @supports (font-size: 1cqw) {
   .intro-copy h1 { @include visually-hidden; }
-
-  .ascii-name:not(.small-ascii) { display: block; }
-
-  // At narrow widths switch to the 59-column version before the zeros fill in.
-  @container (max-width: 360px) {
-    .ascii-name:not(.small-ascii) { display: none; }
-    .small-ascii { display: block; font-size: 2.72cqw; }
-  }
+  .ascii-name { display: block; }
 }
 
 @media (max-width: 740px) {
