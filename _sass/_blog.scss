@@ -234,7 +234,6 @@ main h1.dynamic-title {
 }
 
 .eye-study {
-  --grid-ink: color-mix(in srgb, var(--text-muted-color) 45%, transparent);
   position: relative;
   isolation: isolate;
   width: 460px;
@@ -243,28 +242,17 @@ main h1.dynamic-title {
 
   img { transition-property: filter; }
 
-  // The graph paper and lens sit behind the woodcut.
-  &::before, &::after {
+  &::before {
     content: "";
     position: absolute;
     z-index: -1;
-    border: 1px solid var(--grid-ink);
-  }
-
-  &::before {
-    inset: 37% 10% 6% 6%;
-    border-width: 0 1px 1px 0;
-    background:
-      linear-gradient(to right, var(--grid-ink) 1px, transparent 1px) 0 0 / 12.5% 100%,
-      linear-gradient(to bottom, var(--grid-ink) 1px, transparent 1px) 0 0 / 100% 25%;
-  }
-
-  &::after {
-    top: 3%;
-    left: 21%;
-    width: 55%;
-    aspect-ratio: 1;
-    border-radius: 50%;
+    right: 0;
+    bottom: 0;
+    width: 460px;
+    aspect-ratio: 460 / 280;
+    background: url("../img/prints/memory.svg") center / contain no-repeat;
+    filter: var(--art-ink);
+    pointer-events: none;
   }
 
   figcaption {
@@ -289,8 +277,7 @@ main h1.dynamic-title {
     @media (resolution < 1.5dppx) {
       img { image-rendering: auto; }
     }
-    &::before { inset: 40% 10% 6% 4%; }
-    &::after { top: 7%; left: 25%; }
+    &::before { width: 345px; }
     figcaption { top: 0; left: 4%; font-size: 0.8rem; }
   }
 
@@ -298,7 +285,7 @@ main h1.dynamic-title {
     width: 280px;
     padding-top: 46px;
     img { width: 240px; }
-    &::after { left: 28%; }
+    &::before { width: 287.5px; }
     figcaption { font-size: 0.75rem; }
   }
 }
