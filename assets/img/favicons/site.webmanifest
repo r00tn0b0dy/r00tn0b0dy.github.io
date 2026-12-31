@@ -7,12 +7,12 @@
   "description": {{ site.description | strip | jsonify }},
   "icons": [
     {
-      "src": "{{ icons }}/web-app-manifest-192x192.png",
+      "src": "{{ icons }}/web-app-manifest-192x192.png?v=zero",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "{{ icons }}/web-app-manifest-512x512.png",
+      "src": "{{ icons }}/web-app-manifest-512x512.png?v=zero",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

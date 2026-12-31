@@ -1,0 +1,8 @@
+{% assign icons = '/assets/img/favicons' | relative_url %}
+<link rel="shortcut icon" href="{{ icons }}/favicon.ico?v=zero">
+<link rel="icon" type="image/png" sizes="96x96" href="{{ icons }}/favicon-96x96.png?v=zero">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{{ icons }}/favicon.svg?v=zero">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ icons }}/apple-touch-icon.png?v=zero">
+{% if site.pwa.enabled %}
+  <link rel="manifest" href="{{ icons }}/site.webmanifest?v=zero">
+{% endif %}
