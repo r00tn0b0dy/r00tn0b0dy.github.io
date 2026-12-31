@@ -38,8 +38,14 @@ main > article[data-toc] {
     margin-top: 1.4rem;
 
     > :first-child { margin-top: 0; }
-    p, li { line-height: 1.68; }
-    p { text-wrap: pretty; }
+
+    // Keep screenshots and code at the full article width.
+    p:not(:has(img)), ul, ol, blockquote { max-width: 40rem; }
+    li { line-height: 1.68; }
+    p {
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
 
     h2, h3, h4 {
       font-family: var(--post-font);
@@ -68,10 +74,18 @@ main > article[data-toc] {
       font: 400 0.94rem/1.5 var(--sans);
 
       a {
+        padding-block: 0.12rem;
         color: var(--text-color);
         border-bottom: 1px solid var(--link-underline-color);
         text-decoration: none;
         overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 650px) {
+        display: grid;
+        justify-items: start;
+        gap: 0.45rem;
+        line-height: 1.65;
       }
     }
 
@@ -85,7 +99,7 @@ main > article[data-toc] {
     .challenge-credit {
       margin: 0 0 1.15rem;
       color: var(--text-muted-color);
-      font: 400 0.9rem/1.5 var(--sans);
+      font: 400 0.9rem/1.65 var(--sans);
       scroll-margin-top: 7rem;
 
       strong {
@@ -107,6 +121,20 @@ main > article[data-toc] {
       padding: 0.1em 0.3em;
       border-radius: 0.2rem;
     }
+
+    // The local gradients travel with the code and cover each shadow at its limit.
+    div.highlighter-rouge > div.highlight {
+      --edge: color-mix(in srgb, var(--heading-color) 14%, transparent);
+      background-image:
+        linear-gradient(to right, var(--highlight-bg-color) 50%, transparent),
+        linear-gradient(to left, var(--highlight-bg-color) 50%, transparent),
+        linear-gradient(to right, var(--edge), transparent),
+        linear-gradient(to left, var(--edge), transparent);
+      background-position: left, right;
+      background-size: 2rem 100%, 2rem 100%, 1rem 100%, 1rem 100%;
+      background-repeat: no-repeat;
+      background-attachment: local, local, scroll, scroll;
+    }
   }
 }
 
@@ -118,6 +146,7 @@ main article[data-toc] .content :is(h2, h3, h4) > a.anchor {
 .section-toggle {
   display: inline-flex;
   align-items: center;
+  min-height: 40px;
   gap: 0.3rem;
   padding: 0;
   background: none;
@@ -180,6 +209,8 @@ main article[data-toc] h2#overview {
 }
 
 @media (max-width: 650px) {
+  .content .code-fold > summary { min-height: 44px; }
+
   main > article[data-toc] > header .post-meta {
     font-size: 0.86rem;
     > .d-flex { flex-basis: 100%; justify-content: flex-start !important; }

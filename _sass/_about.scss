@@ -7,7 +7,11 @@
 
   .profile-hero {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding-block: 2.55rem;
+    padding-block: 2rem;
+
+    @media (max-width: 560px) {
+      padding-block: 1.7rem;
+    }
   }
 
   .nine-nights {
@@ -51,6 +55,9 @@
         margin-top: 0.68rem;
         color: var(--text-muted-color);
         letter-spacing: 0.015em;
+        text-decoration: underline;
+        text-decoration-color: var(--link-underline-color);
+        text-underline-offset: 0.25em;
       }
     }
 
@@ -110,6 +117,7 @@
       gap: 0.45rem;
       color: var(--heading-color);
       border-bottom: 1px solid var(--link-underline-color);
+      text-underline-offset: 0.27em;
       font: 400 0.94rem/1.6 var(--sans);
     }
 
@@ -157,11 +165,12 @@
   }
 
   .content .disclosures {
-    grid-template-columns: minmax(0, 1.56fr) minmax(0, 1fr);
+    grid-template-columns: 1fr;
     padding-block: 2.25rem;
     row-gap: 0.65rem;
 
     h2, p { margin: 0; }
+    h2 { text-wrap: balance; }
 
     p {
       font: 400 1.06rem/1.6 var(--post-font);
@@ -189,24 +198,14 @@
       line-height: 1.125;
     }
 
-    &:not(:has(.beetle-art)) {
-      grid-template-columns: 1fr;
-
-      @media (min-width: 860px) {
-        grid-template-columns: minmax(19rem, 0.8fr) 1.2fr;
-
-        ul {
-          grid-area: 1 / 2 / 4;
-          max-width: none;
-          row-gap: 0.85rem;
-        }
-      }
+    @media (740px < width < 860px) {
+      &:has(.beetle-art) { grid-template-columns: minmax(0, 1.56fr) minmax(0, 1fr); }
     }
 
     @media (max-width: 740px) {
-      grid-template-columns: minmax(0, 1fr) auto;
       column-gap: 1rem;
       padding-block: 1.65rem 1.85rem;
+      &:has(.beetle-art) { grid-template-columns: minmax(0, 1fr) auto; }
       p, ul { grid-column: 1 / -1; }
 
       .beetle-art {
@@ -222,8 +221,26 @@
 
   .about-highlights {
     display: grid;
-    grid-template-columns: 30% minmax(0, 1fr);
+    grid-template-columns: 15rem 1fr;
     gap: 2rem;
+  }
+
+  @media (min-width: 860px) {
+    .content .disclosures, .content .about-highlights {
+      grid-template-columns: minmax(17rem, 31fr) minmax(0, 65fr);
+      column-gap: 2rem;
+      padding-block: 1.8rem;
+    }
+
+    .content .disclosures ul {
+      max-width: none;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .content .disclosures:not(:has(.beetle-art)) ul {
+      grid-area: 1 / 2 / 4;
+      row-gap: 0.85rem;
+    }
   }
 
   .recognition-list {
@@ -234,15 +251,10 @@
 
   .results { grid-template-columns: max-content 1fr; }
 
-  @media (max-width: 930px) {
-    .about-highlights { grid-template-columns: 15rem 1fr; }
-  }
-
   @media (max-width: 740px) {
     .profile-hero {
       grid-template-columns: minmax(0, 1fr);
       gap: 1.75rem;
-      padding-block: 1.8rem;
     }
 
     .certifications { margin-top: 0.1rem; }

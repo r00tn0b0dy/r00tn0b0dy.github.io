@@ -13,8 +13,6 @@
 @use 'about';
 @use 'research';
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600&display=swap');
-
 @mixin ink {
   --accent: var(--heading-color);
   --link-color: var(--heading-color);
@@ -132,7 +130,6 @@ h3,
 h4,
 h5,
 h6,
-#sidebar .site-title,
 .post-preview .post-title {
   font-family: var(--sans);
   font-weight: 600;

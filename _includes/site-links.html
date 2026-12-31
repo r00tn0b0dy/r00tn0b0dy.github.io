@@ -1,4 +1,4 @@
-<a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>Home</a>
+<a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}><span>Home</span></a>
 {% assign nav_tabs = site.tabs | where: 'nav', true %}
 {% for tab in nav_tabs %}
   {% assign key = tab.title | downcase %}
@@ -6,6 +6,6 @@
     {% if page.url == tab.url %}aria-current="page"
     {% elsif page.layout == 'research-note' and tab.url == '/research/' %}aria-current="location"
     {% endif %}>
-    {{- site.data.locales[include.lang].tabs[key] | default: tab.title -}}
+    <span>{{ site.data.locales[include.lang].tabs[key] | default: tab.title }}</span>
   </a>
 {% endfor %}

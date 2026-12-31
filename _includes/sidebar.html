@@ -1,13 +1,2 @@
-<!-- Chirpy's drawer is only needed on narrow screens. -->
-<aside id="sidebar" aria-label="Mobile menu">
-  <button type="button" class="menu-close" aria-label="Close menu">
-    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-  </button>
-  <header class="profile-wrapper">
-    <a class="site-title d-block" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <p class="site-subtitle">{{ site.tagline }}</p>
-  </header>
-  <nav aria-label="Mobile navigation">
-    {% include site-links.html lang=include.lang %}
-  </nav>
-</aside>
+{% comment %}Chirpy binds its drawer and search handlers to these IDs, even with inline navigation.{% endcomment %}
+<div id="sidebar" hidden><span id="sidebar-trigger"></span></div>
